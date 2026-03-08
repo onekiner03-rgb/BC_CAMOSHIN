@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор 8 марта ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            
+            /* --- праздничный фон (дополнил как просили) --- */
+            background: linear-gradient(145deg, #fce4e8 0%, #f8d5da 40%, #ffd9e2 100%);
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        /* украшение фона — цветы и блеск (псевдоэлементы) */
+        body::before {
+            content: "🌸🌷🌺🌼🌻";
+            font-size: 90px;
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            opacity: 0.15;
+            letter-spacing: 20px;
+            white-space: nowrap;
+            pointer-events: none;
+            transform: rotate(-2deg);
+            z-index: 0;
+        }
+
+        body::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 30%, rgba(255, 240, 245, 0.4) 0%, transparent 30%),
+                        radial-gradient(circle at 90% 70%, rgba(255, 220, 240, 0.5) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .card {
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px 48px 48px 48px;
+            box-shadow: 0 25px 40px -10px rgba(210, 90, 120, 0.4),
+                        0 0 0 2px rgba(255, 255, 255, 0.6) inset,
+                        0 8px 20px rgba(230, 130, 150, 0.3);
+            padding: 36px 28px;
+            border: 1px solid rgba(255, 200, 210, 0.7);
+            transition: 0.25s ease;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            color: #942f4c;
+            text-align: center;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0 rgba(255, 240, 245, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        h1 span {
+            font-size: 2.8rem;
+            line-height: 1;
+            filter: drop-shadow(0 4px 4px rgba(200, 80, 100, 0.3));
+        }
+
+        .sub {
+            text-align: center;
+            color: #b85a72;
+            font-size: 1.2rem;
+            margin-bottom: 32px;
+            border-bottom: 2px dashed #fbaac3;
+            padding-bottom: 16px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            color: #711c37;
+            font-size: 1.1rem;
+            padding-left: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .input-group label i {
+            font-size: 1.3rem;
+            filter: drop-shadow(0 2px 2px #f598aa);
+        }
+
+        input, select {
+            padding: 16px 20px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 4px 10px rgba(160, 70, 90, 0.15),
+                        0 2px 0 rgba(255, 255, 255, 0.8) inset;
+            border: 1px solid rgba(255, 190, 200, 0.6);
+            transition: all 0.2s ease;
+            outline: none;
+            color: #3e1e28;
+            font-weight: 500;
+        }
+
+        input:focus, select:focus {
+            border-color: #ff8da1;
+            box-shadow: 0 0 0 4px rgba(255, 140, 170, 0.2), 0 4px 10px rgba(200, 80, 110, 0.2);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        select {
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23942f4c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            background-size: 20px;
+            cursor: pointer;
+        }
+
+        button {
+            background: #c7365a;
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-radius: 60px;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #731f36, 0 6px 20px #e36d8f;
+            transition: 0.1s linear, transform 0.15s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 28px 0 20px 0;
+            border: 2px solid #ffe2e9;
+        }
+
+        button:active {
+            transform: translateY(6px);
+            box-shadow: 0 4px 0 #731f36, 0 8px 18px #d45e80;
+        }
+
+        .result-box {
+            background: rgba(255, 240, 245, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 40px;
+            padding: 28px 20px;
+            margin-top: 20px;
+            border: 2px solid white;
+            box-shadow: 0 6px 14px rgba(180, 80, 110, 0.2);
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: #4e2533;
+            text-align: center;
+            word-break: break-word;
+            transition: 0.2s;
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .result-box:empty::before {
+            content: "💐 здесь появится поздравление 💐";
+            color: #b98794;
+            font-style: italic;
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .flower-decoration {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            margin: 15px 0 5px;
+            opacity: 0.7;
+            flex-wrap: wrap;
+        }
+
+        /* маленькие тюльпаны для уюта */
+        .tulips {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            color: #d66d8b;
+            font-size: 1.5rem;
+            opacity: 0.5;
+        }
+
+        .tulips span {
+            cursor: default;
+            transition: 0.2s;
+        }
+
+        .tulips span:hover {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 500px) {
+            .card { padding: 24px 16px; }
+            h1 { font-size: 1.9rem; }
+            .sub { font-size: 1rem; }
+            button { font-size: 1.2rem; padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- плавающие цветочки внутри карточки (для атмосферы) -->
+        <div class="flower-decoration">
+            <span>🌷</span><span>🌹</span><span>🌼</span><span>🌸</span><span>🌺</span>
+        </div>
+
+        <h1>
+            <span>✨</span> С 8 марта, <span>✨</span>
+        </h1>
+        <div class="sub">генератор тёплых пожеланий</div>
+
+        <!-- поле для имени -->
+        <div class="input-group">
+            <label><i>💗</i> Как зовут того, кто поздравляет?</label>
+            <input type="text" id="nameInput" placeholder="Например: Саша, Лена, Олег" value="Алексей">
+        </div>
+
+        <!-- выпадающий список (кому) -->
+        <div class="input-group">
+            <label><i>🎀</i> Кого поздравляем?</label>
+            <select id="recipientSelect">
+                <option value="мама">🌻 Мама</option>
+                <option value="тётя" selected>🌸 Тётя</option>
+                <option value="бабушка">🌷 Бабушка</option>
+            </select>
+        </div>
+
+        <!-- кнопка генерации -->
+        <button id="generateBtn">
+            <span>🌟</span> Создать поздравление <span>🌟</span>
+        </button>
+
+        <!-- блок с результатом -->
+        <div class="result-box" id="resultBox"></div>
+
+        <!-- нижний декор -->
+        <div class="tulips">
+            <span>🌷</span><span>🌱</span><span>🌿</span><span>🌸</span><span>🌼</span><span>🌺</span><span>🌷</span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const nameInput = document.getElementById('nameInput');
+            const recipientSelect = document.getElementById('recipientSelect');
+            const generateBtn = document.getElementById('generateBtn');
+            const resultBox = document.getElementById('resultBox');
+
+            // банк красивых фраз для шаблонов (чтобы не повторялись)
+            const starters = [
+                "От всей души", "С нежностью", "С любовью", "С весенним теплом", "Искренне", 
+                "С восхищением", "С самыми тёплыми чувствами", "С радостью", "С уважением и любовью"
+            ];
+
+            const wishes = [
+                "желаю крепкого здоровья, счастья и улыбок",
+                "пусть каждый день дарит радость и приятные сюрпризы",
+                "оставайтесь такой же прекрасной и лучезарной",
+                "желаю весеннего настроения, цветов и вдохновения",
+                "пусть сбудутся самые заветные мечты",
+                "мира, добра и благополучия",
+                "желаю сиять ярко, как мартовское солнце",
+                "пусть в доме всегда будет уют, тепло и смех",
+                "желаю море уважения, любви близких и исполнения желаний"
+            ];
+
+            const endings = [
+                "С праздником!", "С 8 Марта!", "С Международным женским днём!",
+                "Будьте счастливы!", "С весной!", "Обнимаю!"
+            ];
+
+            // дополнительные персональные штрихи в зависимости от получателя
+            const recipientAddon = {
+                'мама': [
+                    'ты моя самая родная', 'спасибо за твою заботу', 'ты — мой свет в окне',
+                    'здоровья тебе, мамочка', 'ты лучшая мама на свете'
+                ],
+                'тётя': [
+                    'ты такая тёплая и добрая', 'спасибо за твою поддержку', 'ты замечательная',
+                    'пусть удача сопровождает тебя', 'ты прекрасная женщина'
+                ],
+                'бабушка': [
+                    'ты наша мудрость и опора', 'спасибо за твои сказки и тепло', 'золотая моя',
+                    'крепкого здоровья, бабуля', 'ты всегда в моём сердце'
+                ]
+            };
+
+            // функция, которая красиво генерирует текст
+            function generateGreeting(name, recipient) {
+                // если имя пустое или только пробелы — ставим нейтральное "Дорогой друг"
+                const safeName = name.trim() === '' ? 'Дорогой друг' : name.trim();
+
+                // случайные индексы
+                const randomStart = starters[Math.floor(Math.random() * starters.length)];
+                const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+                const randomEnding = endings[Math.floor(Math.random() * endings.length)];
+
+                // берём одно дополнительное слово для получателя
+                const addonArray = recipientAddon[recipient] || ['ты чудесна'];
+                const randomAddon = addonArray[Math.floor(Math.random() * addonArray.length)];
+
+                // собираем предложение. Важно, чтобы recipient был в нужном падеже.
+                // но в наших шаблонах используем именительный (мама, тётя, бабушка)
+                // можно обыграть: "Дорогая мама" или без обращения.
+                // сделаем ласковое обращение в начале с учётом recipient.
+                let addressForm = '';
+                if (recipient === 'мама') addressForm = 'мамочка';
+                else if (recipient === 'тётя') addressForm = 'дорогая тётя';
+                else if (recipient === 'бабушка') addressForm = 'любимая бабушка';
+                else addressForm = recipient;
+
+                // варианты конструкций — сделаем несколько паттернов и будем случайно выбирать
+                const patterns = [
+                    // pattern 0: классическое
+                    `${randomStart}, ${addressForm}! ${safeName} ${randomWish}. ${randomAddon}. ${randomEnding}`,
+                    
+                    // pattern 1: прямое включение имени
+                    `${randomStart} поздравляю тебя, ${addressForm}! ${safeName} желает тебе ${randomWish.replace('желаю', '')}. ${randomAddon}. ${randomEnding}`,
+                    
+                    // pattern 2: более лиричное
+                    `${addressForm.charAt(0).toUpperCase() + addressForm.slice(1)}, для тебя звучат эти строки. ${safeName} говорит спасибо и ${randomWish}. ${randomAddon}. ${randomEnding}`,
+                    
+                    // pattern 3: короткое и милое
+                    `${randomStart}, ${addressForm}! ${safeName} обнимает и ${randomWish}. ${randomAddon}. ${randomEnding}`,
+                    
+                    // pattern 4: с именем в середине
+                    `Пусть этот день будет особенным, ${addressForm}! ${safeName} от души ${randomWish}. Знай: ${randomAddon}. ${randomEnding}`
+                ];
+
+                // выберем случайный паттерн (0..4)
+                const selectedPattern = patterns[Math.floor(Math.random() * patterns.length)];
+                
+                // дополнительная чистка: убираем возможные двойные пробелы и точки
+                let finalText = selectedPattern.replace(/\s+/g, ' ').trim();
+                
+                // гарантируем заглавную букву в начале
+                finalText = finalText.charAt(0).toUpperCase() + finalText.slice(1);
+
+                // украсим — иногда добавим цветочек в конец (не обязательно)
+                if (Math.random() > 0.5) {
+                    finalText += ' 🌸';
+                } else {
+                    finalText += ' 🌷';
+                }
+
+                return finalText;
+            }
+
+            // функция обработки клика
+            function handleGenerate() {
+                const name = nameInput.value.trim() || 'Друг';  // fallback
+                const recipient = recipientSelect.value;       // 'мама', 'тётя', 'бабушка'
+                
+                const greeting = generateGreeting(name, recipient);
+                resultBox.textContent = greeting; 
+                
+                // добавим плавное появление (небольшая анимация)
+                resultBox.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    resultBox.style.transform = 'scale(1)';
+                }, 80);
+            }
+
+            // вешаем обработчик на кнопку
+            generateBtn.addEventListener('click', handleGenerate);
+
+            // генерируем автоматически при первой загрузке, чтобы показать пример
+            window.addEventListener('load', () => {
+                // можно запустить генерацию сразу, чтобы бокс не был пустым
+                handleGenerate();
+            });
+
+            // дополнительный бонус: по нажатию Enter в поле имени тоже срабатывает генерация
+            nameInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    generateBtn.click();
+                }
+            });
+
+            // для select тоже можно, но необязательно (enter не работает на select)
+        })();
+    </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор 8 марта ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            
+            /* --- праздничный фон (дополнил как просили) --- */
+            background: linear-gradient(145deg, #fce4e8 0%, #f8d5da 40%, #ffd9e2 100%);
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        /* украшение фона — цветы и блеск (псевдоэлементы) */
+        body::before {
+            content: "🌸🌷🌺🌼🌻";
+            font-size: 90px;
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            opacity: 0.15;
+            letter-spacing: 20px;
+            white-space: nowrap;
+            pointer-events: none;
+            transform: rotate(-2deg);
+            z-index: 0;
+        }
+
+        body::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 30%, rgba(255, 240, 245, 0.4) 0%, transparent 30%),
+                        radial-gradient(circle at 90% 70%, rgba(255, 220, 240, 0.5) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .card {
+            position: relative;
+            z-index: 10;
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px 48px 48px 48px;
+            box-shadow: 0 25px 40px -10px rgba(210, 90, 120, 0.4),
+                        0 0 0 2px rgba(255, 255, 255, 0.6) inset,
+                        0 8px 20px rgba(230, 130, 150, 0.3);
+            padding: 36px 28px;
+            border: 1px solid rgba(255, 200, 210, 0.7);
+            transition: 0.25s ease;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            color: #942f4c;
+            text-align: center;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0 rgba(255, 240, 245, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        h1 span {
+            font-size: 2.8rem;
+            line-height: 1;
+            filter: drop-shadow(0 4px 4px rgba(200, 80, 100, 0.3));
+        }
+
+        .sub {
+            text-align: center;
+            color: #b85a72;
+            font-size: 1.2rem;
+            margin-bottom: 32px;
+            border-bottom: 2px dashed #fbaac3;
+            padding-bottom: 16px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            color: #711c37;
+            font-size: 1.1rem;
+            padding-left: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .input-group label i {
+            font-size: 1.3rem;
+            filter: drop-shadow(0 2px 2px #f598aa);
+        }
+
+        input, select {
+            padding: 14px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 4px 10px rgba(160, 70, 90, 0.15),
+                        0 2px 0 rgba(255, 255, 255, 0.8) inset;
+            border: 1px solid rgba(255, 190, 200, 0.6);
+            transition: all 0.2s ease;
+            outline: none;
+            color: #3e1e28;
+            font-weight: 500;
+        }
+
+        input:focus, select:focus {
+            border-color: #ff8da1;
+            box-shadow: 0 0 0 4px rgba(255, 140, 170, 0.2), 0 4px 10px rgba(200, 80, 110, 0.2);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        select {
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23942f4c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            background-size: 20px;
+            cursor: pointer;
+        }
+
+        /* Новые стили для дополнительных опций */
+        .options-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .options-row .input-group {
+            flex: 1 1 200px;
+            margin-bottom: 0;
+        }
+
+        .style-badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+
+        .style-badge {
+            background: rgba(255, 220, 230, 0.7);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #942f4c;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 2px 6px rgba(200, 100, 120, 0.2);
+            flex: 1 0 auto;
+            text-align: center;
+            backdrop-filter: blur(2px);
+        }
+
+        .style-badge.selected {
+            background: #c7365a;
+            color: white;
+            border-color: #ffe2e9;
+            box-shadow: 0 4px 10px #d45e80;
+        }
+
+        .style-badge:hover {
+            transform: translateY(-2px);
+            background: #f8bacb;
+        }
+
+        .style-badge.selected:hover {
+            background: #b52f50;
+        }
+
+        button {
+            background: #c7365a;
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-radius: 60px;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #731f36, 0 6px 20px #e36d8f;
+            transition: 0.1s linear, transform 0.15s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 28px 0 20px 0;
+            border: 2px solid #ffe2e9;
+        }
+
+        button:active {
+            transform: translateY(6px);
+            box-shadow: 0 4px 0 #731f36, 0 8px 18px #d45e80;
+        }
+
+        .result-box {
+            background: rgba(255, 240, 245, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 40px;
+            padding: 28px 20px;
+            margin-top: 20px;
+            border: 2px solid white;
+            box-shadow: 0 6px 14px rgba(180, 80, 110, 0.2);
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #4e2533;
+            text-align: left;
+            word-break: break-word;
+            transition: 0.2s;
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            white-space: pre-wrap;  /* сохраняем переносы строк */
+        }
+
+        .result-box:empty::before {
+            content: "💐 здесь появится поздравление 💐";
+            color: #b98794;
+            font-style: italic;
+            font-size: 1.1rem;
+            opacity: 0.8;
+            text-align: center;
+        }
+
+        .flower-decoration {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            margin: 15px 0 5px;
+            opacity: 0.7;
+            flex-wrap: wrap;
+        }
+
+        /* маленькие тюльпаны для уюта */
+        .tulips {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            color: #d66d8b;
+            font-size: 1.5rem;
+            opacity: 0.5;
+        }
+
+        .tulips span {
+            cursor: default;
+            transition: 0.2s;
+        }
+
+        .tulips span:hover {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 500px) {
+            .card { padding: 24px 16px; }
+            h1 { font-size: 1.9rem; }
+            .sub { font-size: 1rem; }
+            button { font-size: 1.2rem; padding: 16px; }
+            .style-badge { font-size: 0.9rem; padding: 6px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- плавающие цветочки внутри карточки (для атмосферы) -->
+        <div class="flower-decoration">
+            <span>🌷</span><span>🌹</span><span>🌼</span><span>🌸</span><span>🌺</span>
+        </div>
+
+        <h1>
+            <span>✨</span> С 8 марта, <span>✨</span>
+        </h1>
+        <div class="sub">генератор тёплых пожеланий</div>
+
+        <!-- поле для имени -->
+        <div class="input-group">
+            <label><i>💗</i> Как зовут того, кто поздравляет?</label>
+            <input type="text" id="nameInput" placeholder="Например: Саша, Лена, Олег" value="Алексей">
+        </div>
+
+        <!-- выпадающий список (кому) -->
+        <div class="input-group">
+            <label><i>🎀</i> Кого поздравляем?</label>
+            <select id="recipientSelect">
+                <option value="мама">🌻 Мама</option>
+                <option value="тётя" selected>🌸 Тётя</option>
+                <option value="бабушка">🌷 Бабушка</option>
+            </select>
+        </div>
+
+        <!-- НОВЫЕ ОПЦИИ: стиль и количество строк -->
+        <div class="options-row">
+            <!-- Стиль поздравления (в виде badge-кнопок) -->
+            <div class="input-group" style="flex:2;">
+                <label><i>🎭</i> Стиль поздравления</label>
+                <div class="style-badges" id="styleBadges">
+                    <span class="style-badge" data-style="lyrical" data-selected="true">🌸 Лирический</span>
+                    <span class="style-badge" data-style="cheerful">🌞 Жизнерадостный</span>
+                    <span class="style-badge" data-style="tender">💕 Нежный</span>
+                    <span class="style-badge" data-style="playful">🦋 Дерзкий / игривый</span>
+                </div>
+            </div>
+
+            <!-- Количество строк (выпадающий список) -->
+            <div class="input-group" style="flex:1;">
+                <label><i>📏</i> Строк</label>
+                <select id="linesSelect">
+                    <option value="3">3 строки</option>
+                    <option value="5" selected>5 строк</option>
+                    <option value="7">7 строк</option>
+                    <option value="10">10 строк</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- кнопка генерации -->
+        <button id="generateBtn">
+            <span>🌟</span> Создать поздравление <span>🌟</span>
+        </button>
+
+        <!-- блок с результатом -->
+        <div class="result-box" id="resultBox"></div>
+
+        <!-- нижний декор -->
+        <div class="tulips">
+            <span>🌷</span><span>🌱</span><span>🌿</span><span>🌸</span><span>🌼</span><span>🌺</span><span>🌷</span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const nameInput = document.getElementById('nameInput');
+            const recipientSelect = document.getElementById('recipientSelect');
+            const generateBtn = document.getElementById('generateBtn');
+            const resultBox = document.getElementById('resultBox');
+            const linesSelect = document.getElementById('linesSelect');
+            
+            // Для стилей: все badge-элементы
+            const styleBadges = document.querySelectorAll('.style-badge');
+            let currentStyle = 'lyrical'; // по умолчанию лирический
+
+            // Обработчик выбора стиля
+            styleBadges.forEach(badge => {
+                badge.addEventListener('click', function() {
+                    // снимаем выделение со всех
+                    styleBadges.forEach(b => b.classList.remove('selected'));
+                    // выделяем текущий
+                    this.classList.add('selected');
+                    // сохраняем стиль
+                    currentStyle = this.dataset.style;
+                });
+            });
+
+            // банк красивых фраз для шаблонов в зависимости от стиля
+            const styleStarters = {
+                lyrical: ["От всей души", "С нежностью", "С любовью", "С весенним теплом", "Искренне", "С восхищением"],
+                cheerful: ["Ура!", "С огромной радостью", "С солнечным настроением", "Во всеоружии счастья", "Сияя, как март", "С улыбкой"],
+                tender: ["Обнимаю теплом", "С трепетом", "С бесконечной нежностью", "Тихонько шепчу", "С самыми нежными чувствами", "Бережно"],
+                playful: ["Йоу!", "Слушай сюда", "Дерзко и со вкусом", "Без лишних слов", "Коротко и ясно", "По-нашему, по-весеннему"]
+            };
+
+            const styleWishes = {
+                lyrical: [
+                    "желаю крепкого здоровья, счастья и улыбок",
+                    "пусть каждый день дарит радость и приятные сюрпризы",
+                    "оставайтесь такой же прекрасной и лучезарной",
+                    "желаю весеннего настроения, цветов и вдохновения",
+                    "пусть сбудутся самые заветные мечты"
+                ],
+                cheerful: [
+                    "пускай везёт во всём и всегда",
+                    "желаю море угара и позитива",
+                    "танцуй, пой, веселись от души",
+                    "пусть жизнь бьёт ключом и всё по плечу",
+                    "заряжайся солнцем и радуйся каждому дню"
+                ],
+                tender: [
+                    "будь счастлива просто так",
+                    "пусть сердце поёт от нежности",
+                    "желаю мягкости и тепла в душе",
+                    "оставайся такой же трогательной и родной",
+                    "пусть мир окутает тебя заботой"
+                ],
+                playful: [
+                    "пусть все мужики у твоих ног",
+                    "будь той ещё зажигалкой",
+                    "не знай проблем, только кайфуй",
+                    "с тебя цветы, с нас уважение",
+                    "держи планку и зажигай"
+                ]
+            };
+
+            const styleEndings = {
+                lyrical: ["С праздником!", "С 8 Марта!", "С Международным женским днём!", "Будьте счастливы!", "Обнимаю!"],
+                cheerful: ["Цветочного настроения!", "С весенним вайбом!", "Улет!", "Классного дня!", "Сияй!"],
+                tender: ["Тепла тебе!", "Нежно обнимаю", "С любовью", "Береги себя", "Ты прекрасна"],
+                playful: ["Ну всё, пока!", "Будь хорошей девочкой 😈", "Целую в носик", "Жги!", "Best wishes, детка"]
+            };
+
+            // дополнительные персональные штрихи в зависимости от получателя
+            const recipientAddon = {
+                'мама': [
+                    'ты моя самая родная', 'спасибо за твою заботу', 'ты — мой свет в окне',
+                    'здоровья тебе, мамочка', 'ты лучшая мама на свете'
+                ],
+                'тётя': [
+                    'ты такая тёплая и добрая', 'спасибо за твою поддержку', 'ты замечательная',
+                    'пусть удача сопровождает тебя', 'ты прекрасная женщина'
+                ],
+                'бабушка': [
+                    'ты наша мудрость и опора', 'спасибо за твои сказки и тепло', 'золотая моя',
+                    'крепкого здоровья, бабуля', 'ты всегда в моём сердце'
+                ]
+            };
+
+            // Функция разбивки текста на строки (примерно равномерно)
+            function splitIntoLines(text, targetLines) {
+                if (targetLines <= 1) return [text];
+                
+                // Разбиваем на предложения (по .!? и переносам)
+                let sentences = text.split(/(?<=[.!?])\s+/);
+                
+                // Если предложений меньше чем нужно строк - каждое предложение с новой строки
+                if (sentences.length <= targetLines) {
+                    return sentences;
+                }
+                
+                // Иначе группируем предложения в строки
+                const lines = [];
+                const baseCount = Math.floor(sentences.length / targetLines);
+                const remainder = sentences.length % targetLines;
+                
+                let startIdx = 0;
+                for (let i = 0; i < targetLines; i++) {
+                    const extra = i < remainder ? 1 : 0;
+                    const endIdx = startIdx + baseCount + extra;
+                    const lineSentences = sentences.slice(startIdx, endIdx);
+                    lines.push(lineSentences.join(' '));
+                    startIdx = endIdx;
+                }
+                
+                return lines;
+            }
+
+            // функция, которая красиво генерирует текст
+            function generateGreeting(name, recipient, style, targetLines) {
+                // если имя пустое или только пробелы — ставим нейтральное "Дорогой друг"
+                const safeName = name.trim() === '' ? 'Дорогой друг' : name.trim();
+
+                // получаем массивы для выбранного стиля
+                const starters = styleStarters[style] || styleStarters.lyrical;
+                const wishes = styleWishes[style] || styleWishes.lyrical;
+                const endings = styleEndings[style] || styleEndings.lyrical;
+
+                // случайные индексы
+                const randomStart = starters[Math.floor(Math.random() * starters.length)];
+                const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+                const randomEnding = endings[Math.floor(Math.random() * endings.length)];
+
+                // берём одно дополнительное слово для получателя
+                const addonArray = recipientAddon[recipient] || ['ты чудесна'];
+                const randomAddon = addonArray[Math.floor(Math.random() * addonArray.length)];
+
+                // ласковое обращение в зависимости от получателя
+                let addressForm = '';
+                if (recipient === 'мама') addressForm = 'мамочка';
+                else if (recipient === 'тётя') addressForm = 'дорогая тётя';
+                else if (recipient === 'бабушка') addressForm = 'любимая бабушка';
+                else addressForm = recipient;
+
+                // базовая сборка (без разбивки на строки)
+                let rawText = '';
+
+                // в зависимости от стиля можно немного менять паттерны
+                if (style === 'playful') {
+                    const playfulPatterns = [
+                        `Эй, ${addressForm}! ${randomStart} ${safeName} говорит: ${randomWish}. И ещё: ${randomAddon}. ${randomEnding}`,
+                        `${randomStart}! ${addressForm}, слушай сюда: ${safeName} желает, чтобы ${randomWish}. Кстати, ${randomAddon}. ${randomEnding}`,
+                        `${randomStart} тебе, ${addressForm}! ${safeName} напоминает: ${randomWish}. И помни: ${randomAddon}. ${randomEnding}`
+                    ];
+                    rawText = playfulPatterns[Math.floor(Math.random() * playfulPatterns.length)];
+                } 
+                else if (style === 'cheerful') {
+                    const cheerfulPatterns = [
+                        `${randomStart}, ${addressForm}! ${safeName} кричит: ${randomWish}. ${randomAddon}. ${randomEnding}`,
+                        `Ой, весна! ${randomStart}, ${addressForm}! ${safeName} заряжает: ${randomWish}. ${randomAddon}. ${randomEnding}`,
+                        `Солнце светит не зря: ${randomStart} тебя, ${addressForm}! ${safeName} ${randomWish}. Обязательно: ${randomAddon}. ${randomEnding}`
+                    ];
+                    rawText = cheerfulPatterns[Math.floor(Math.random() * cheerfulPatterns.length)];
+                }
+                else {
+                    // lyrical / tender по классике
+                    const patterns = [
+                        `${randomStart}, ${addressForm}! ${safeName} ${randomWish}. ${randomAddon}. ${randomEnding}`,
+                        `${randomStart} поздравляю тебя, ${addressForm}! ${safeName} желает тебе ${randomWish.replace('желаю', '')}. ${randomAddon}. ${randomEnding}`,
+                        `${addressForm.charAt(0).toUpperCase() + addressForm.slice(1)}, для тебя звучат эти строки. ${safeName} говорит спасибо и ${randomWish}. ${randomAddon}. ${randomEnding}`,
+                        `${randomStart}, ${addressForm}! ${safeName} обнимает и ${randomWish}. ${randomAddon}. ${randomEnding}`,
+                        `Пусть этот день будет особенным, ${addressForm}! ${safeName} от души ${randomWish}. Знай: ${randomAddon}. ${randomEnding}`
+                    ];
+                    rawText = patterns[Math.floor(Math.random() * patterns.length)];
+                }
+
+                // дополнительная чистка: убираем возможные двойные пробелы и точки
+                let finalText = rawText.replace(/\s+/g, ' ').trim();
+                finalText = finalText.charAt(0).toUpperCase() + finalText.slice(1);
+
+                // украсим — иногда добавим цветочек в конец (не обязательно)
+                if (Math.random() > 0.5) {
+                    finalText += ' 🌸';
+                } else {
+                    finalText += ' 🌷';
+                }
+
+                // --- РАЗБИВКА НА СТРОКИ ---
+                if (targetLines > 1) {
+                    const lines = splitIntoLines(finalText, targetLines);
+                    return lines.join('\n');
+                } else {
+                    return finalText;
+                }
+            }
+
+            // функция обработки клика
+            function handleGenerate() {
+                const name = nameInput.value.trim() || 'Друг';
+                const recipient = recipientSelect.value;
+                const targetLines = parseInt(linesSelect.value, 10);
+                
+                const greeting = generateGreeting(name, recipient, currentStyle, targetLines);
+                resultBox.textContent = greeting; 
+                
+                // добавим плавное появление
+                resultBox.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    resultBox.style.transform = 'scale(1)';
+                }, 80);
+            }
+
+            // вешаем обработчик на кнопку
+            generateBtn.addEventListener('click', handleGenerate);
+
+            // генерируем автоматически при первой загрузке, чтобы показать пример
+            window.addEventListener('load', () => {
+                handleGenerate();
+            });
+
+            // дополнительный бонус: по нажатию Enter в поле имени тоже срабатывает генерация
+            nameInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    generateBtn.click();
+                }
+            });
+
+        })();
+    </script>
+</body>
+</html>
